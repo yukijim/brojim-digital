@@ -17,7 +17,7 @@ export type Translations = {
   };
   clientCta: { heading: string; description: string; button: string };
   about: { label: string; description: string };
-  footer: { support: string; rights: string };
+  footer: { support: string; portfolio: string; rights: string };
 };
 
 export const translations: Record<Locale, Translations> = {
@@ -67,6 +67,7 @@ export const translations: Record<Locale, Translations> = {
     },
     footer: {
       support: "Support",
+      portfolio: "Portfolio",
       rights: "Hak cipta terpelihara.",
     },
   },
@@ -116,6 +117,7 @@ export const translations: Record<Locale, Translations> = {
     },
     footer: {
       support: "Support",
+      portfolio: "Portfolio",
       rights: "All rights reserved.",
     },
   },

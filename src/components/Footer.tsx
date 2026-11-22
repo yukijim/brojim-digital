@@ -14,6 +14,9 @@ export default function Footer() {
           <a href="https://support.brojimdigital.tech" className="transition-colors hover:text-gold-bright">
             {t.footer.support}
           </a>
+          <a href="https://portfolio.brojimdigital.tech" className="transition-colors hover:text-gold-bright">
+            {t.footer.portfolio}
+          </a>
           <a href="mailto:hello@brojimdigital.tech" className="transition-colors hover:text-gold-bright">
             hello@brojimdigital.tech
           </a>
