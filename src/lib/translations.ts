@@ -3,7 +3,7 @@ export type Locale = "ms" | "en";
 type Item = { title: string; description: string };
 
 export type Translations = {
-  nav: { work: string; services: string; process: string; portal: string; menu: string };
+  nav: { work: string; services: string; process: string; portal: string; menu: string; skip: string };
   cta: { whatsapp: string; work: string; form: string };
   hero: { title: string; subtitle: string; price: string; note: string };
   work: { heading: string; intro: string; visit: string };
@@ -22,7 +22,7 @@ export type Translations = {
 
 export const translations: Record<Locale, Translations> = {
   ms: {
-    nav: { work: "Projek", services: "Servis", process: "Cara kerja", portal: "Portal Klien", menu: "Menu" },
+    nav: { work: "Projek", services: "Servis", process: "Cara kerja", portal: "Portal Klien", menu: "Menu", skip: "Terus ke kandungan" },
     cta: { whatsapp: "WhatsApp kami", work: "Lihat projek", form: "Isi borang ringkas" },
     hero: {
       title: "Kerja berterabur, kami susun jadi sistem.",
@@ -82,7 +82,7 @@ export const translations: Record<Locale, Translations> = {
     },
   },
   en: {
-    nav: { work: "Work", services: "Services", process: "How we work", portal: "Client Portal", menu: "Menu" },
+    nav: { work: "Work", services: "Services", process: "How we work", portal: "Client Portal", menu: "Menu", skip: "Skip to content" },
     cta: { whatsapp: "WhatsApp us", work: "See our work", form: "Fill in a short form" },
     hero: {
       title: "Scattered work, put into one system.",

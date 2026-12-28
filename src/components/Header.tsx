@@ -27,7 +27,7 @@ export default function Header() {
 
         <nav className="hidden items-center gap-7 text-[15px] text-zinc-300 lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="transition-colors hover:text-gold-bright">
+            <a key={l.href} href={l.href} className="py-3 transition-colors hover:text-gold-bright">
               {l.label}
             </a>
           ))}

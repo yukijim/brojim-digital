@@ -119,6 +119,21 @@ body {
   }
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  background: var(--gold);
+  color: #000;
+  font-weight: 650;
+  translate: 0 -200%;
+}
+.skip-link:focus {
+  translate: 0 0;
+}
+
 .btn-sm {
   min-height: 2.75rem;
   padding-inline: 1.1rem;
