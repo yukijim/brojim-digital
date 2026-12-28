@@ -1,110 +1,157 @@
 "use client";
 
 import Image from "next/image";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ServiceCard from "@/components/ServiceCard";
 import ClientLogos from "@/components/ClientLogos";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import PixelMark from "@/components/PixelMark";
+import StickyWhatsApp from "@/components/StickyWhatsApp";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { useLanguage } from "@/lib/LanguageContext";
-
-const icons = [
-  <svg key="web" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 5l-2 14" />
-  </svg>,
-  <svg key="biz" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M4 21h16" />
-  </svg>,
-  <svg key="agent" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <circle cx="8" cy="8" r="3" />
-    <circle cx="17" cy="10" r="2.5" />
-    <path strokeLinecap="round" d="M3 20c0-3 2.2-5 5-5s5 2 5 5M14.5 20c0-2.2 1.5-4 4-4s4 1.8 4 4" />
-  </svg>,
-  <svg key="content" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <rect x="3" y="6" width="13" height="12" rx="2" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M16 10.5l5-3v9l-5-3" />
-  </svg>,
-];
+import { projects } from "@/lib/projects";
+import { ASK_URL } from "@/lib/site";
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
-    <div className="flex flex-1 flex-col bg-black">
+    <>
+      <a href="#kandungan" className="skip-link">
+        {t.nav.skip}
+      </a>
       <Header />
 
-      <main className="flex-1">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,161,61,0.12),_transparent_60%)]" />
-          <div className="relative mx-auto max-w-5xl px-6 py-24 text-center sm:py-32">
-            <Image
-              src="/brand/logo.png"
-              alt="Brojim Digital"
-              width={220}
-              height={110}
-              priority
-              className="mx-auto mb-8 h-20 w-auto sm:h-24"
-            />
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              {t.hero.titleBefore}
-              <span className="text-gold-gradient">{t.hero.titleHighlight}</span>
-              {t.hero.titleAfter}
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-400">{t.hero.subtitle}</p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
-                href="mailto:hello@brojimdigital.tech"
-                className="w-full rounded-full bg-gradient-to-r from-silver to-gold px-6 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90 sm:w-auto"
-              >
-                {t.hero.ctaContact}
-              </a>
-              <a
-                href="#servis"
-                className="w-full rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-gold/50 hover:text-gold-bright sm:w-auto"
-              >
-                {t.hero.ctaServices}
-              </a>
+      <main id="kandungan" className="flex-1">
+        <section data-has-whatsapp className="relative overflow-hidden">
+          <div className="wrap flex flex-col justify-center gap-10 py-10 md:grid md:min-h-[min(calc(100svh-69px),56rem)] md:grid-cols-[1.08fr_1fr] md:items-center lg:gap-14">
+            <PixelMark className="w-[72%] max-w-sm md:order-2 md:w-full md:max-w-none" />
+            <div className="relative">
+              <h1 className="display text-[clamp(2.3rem,5vw,4.5rem)]">{t.hero.title}</h1>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-300">{t.hero.subtitle}</p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+                <WhatsAppButton />
+                <a href="#projek" className="btn btn-line">
+                  {t.cta.work}
+                </a>
+              </div>
+              <p className="mt-7 text-lg font-semibold text-white">{t.hero.price}</p>
+              <p className="mt-1 text-[15px] text-zinc-400">{t.hero.note}</p>
             </div>
           </div>
         </section>
 
         <ClientLogos />
 
-        {/* Servis Teras */}
-        <section id="servis" className="mx-auto max-w-6xl px-6 py-16">
-          <div className="text-center">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-gold-bright">{t.services.label}</h2>
-            <p className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.services.heading}</p>
+        <section id="projek" className="pt-14 lg:pt-28">
+          <div className="wrap">
+            <h2 className="display text-[clamp(2rem,4.4vw,3.75rem)]">{t.work.heading}</h2>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-zinc-400">{t.work.intro}</p>
           </div>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.services.items.map((service, i) => (
-              <ServiceCard key={service.title} icon={icons[i]} title={service.title} description={service.description} />
-            ))}
-          </div>
-        </section>
 
-        {/* Untuk Klien Sedia Ada */}
-        <section className="border-y border-white/10 bg-surface">
-          <div className="mx-auto max-w-5xl px-6 py-16 text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-white">{t.clientCta.heading}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-zinc-400">{t.clientCta.description}</p>
-            <a
-              href="https://support.brojimdigital.tech"
-              className="mt-8 inline-block rounded-full bg-gradient-to-r from-silver to-gold px-6 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+          {projects.map((p, i) => (
+            <article
+              key={p.name}
+              className="wrap grid items-center gap-6 py-10 md:grid-cols-12 md:gap-10 lg:min-h-[min(70svh,44rem)] lg:gap-14 lg:py-16"
             >
-              {t.clientCta.button}
-            </a>
+              <div className={`md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}>
+                <Image
+                  src={p.image}
+                  alt={`${p.name}: ${p.kind[locale]}`}
+                  width={1264}
+                  height={711}
+                  sizes="(min-width: 768px) 58vw, 100vw"
+                  className="h-auto w-full rounded-md"
+                />
+              </div>
+              <div className="md:col-span-5">
+                <h3 className="display text-[clamp(1.75rem,3.2vw,2.75rem)]">{p.name}</h3>
+                <p className="mt-2 text-lg text-gold-bright">{p.kind[locale]}</p>
+                <p className="mt-5 text-[17px] leading-8 text-zinc-300">{p.summary[locale]}</p>
+                <ul className="mt-5 space-y-2 text-[15px] text-zinc-400">
+                  {p.points[locale].map((point) => (
+                    <li key={point} className="pixel-item">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                {p.url && (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block py-3 font-medium">
+                    {t.work.visit} {new URL(p.url).hostname}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="mt-10 bg-surface py-14 lg:py-28">
+          <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <h2 className="display text-[clamp(2rem,3.8vw,3.25rem)]">{t.assistant.heading}</h2>
+              <p className="mt-6 max-w-md text-lg leading-8 text-zinc-300">{t.assistant.intro}</p>
+            </div>
+            <div className="lg:col-span-7">
+              <p className="text-[15px] text-zinc-400">{t.assistant.caption}</p>
+              <ol className="mt-4 border-t border-white/15">
+                {t.assistant.log.map((entry) => (
+                  <li key={entry.time} className="grid gap-x-6 gap-y-1 border-b border-white/15 py-5 sm:grid-cols-[7rem_1fr]">
+                    <span className="tabular-nums text-zinc-400">{entry.time}</span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">{entry.title}</h3>
+                      <p className="mt-1 leading-7 text-zinc-400">{entry.description}</p>
+                      {entry.needsYou && <p className="pixel-item mt-2 text-[15px] text-gold-bright">{t.assistant.needsYou}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
-        {/* Tentang */}
-        <section id="tentang" className="mx-auto max-w-5xl px-6 py-20 text-center">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-gold-bright">{t.about.label}</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-zinc-300">{t.about.description}</p>
+        <section id="servis" className="wrap py-14 lg:py-28">
+          <h2 className="display text-[clamp(2rem,4.4vw,3.75rem)]">{t.services.heading}</h2>
+          <p className="mt-5 text-lg text-zinc-400">{t.services.intro}</p>
+          <dl className="mt-12 border-t border-white/15">
+            {t.services.items.map((s) => (
+              <div key={s.title} className="grid gap-2 border-b border-white/15 py-6 md:grid-cols-12 md:gap-10">
+                <dt className="text-2xl font-semibold tracking-tight text-white md:col-span-5">{s.title}</dt>
+                <dd className="max-w-xl text-[17px] leading-8 text-zinc-400 md:col-span-7">{s.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="cara-kerja" className="wrap pb-14 lg:pb-28">
+          <h2 className="display text-[clamp(2rem,4.4vw,3.75rem)]">{t.process.heading}</h2>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 lg:gap-14">
+            {t.process.steps.map((s, i) => (
+              <li key={s.title}>
+                <span aria-hidden className="display block text-5xl text-gold">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-xl font-semibold text-white">{s.title}</h3>
+                <p className="mt-2 leading-7 text-zinc-400">{s.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section data-has-whatsapp className="bg-gold py-16 text-black lg:py-28">
+          <div className="wrap">
+            <h2 className="display max-w-5xl text-[clamp(2rem,5vw,4.25rem)]">{t.closing.heading}</h2>
+            <p className="mt-6 max-w-xl text-lg leading-8">{t.closing.description}</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <WhatsAppButton className="btn-on-gold" />
+              <a href={ASK_URL} className="btn btn-line-dark">
+                {t.cta.form}
+              </a>
+            </div>
+          </div>
         </section>
       </main>
 
       <Footer />
-    </div>
+      <StickyWhatsApp />
+    </>
   );
 }

@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0b;
-  --foreground: #f2f2f3;
-  --surface: #131316;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --background: #000000;
+  --foreground: #f4f4f5;
+  --surface: #17140f;
   --silver: #c9ccd1;
-  --gold: #d4a13d;
-  --gold-bright: #f0c164;
+  --gold: #eaa42b;
+  --gold-bright: #f6bd4f;
 }
 
 @theme inline {
@@ -17,25 +16,139 @@
   --color-silver: var(--silver);
   --color-gold: var(--gold);
   --color-gold-bright: var(--gold-bright);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo), Arial, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
-.text-gold-gradient {
-  background: linear-gradient(90deg, var(--silver), var(--gold-bright) 60%, var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Extended and heavy, after the wordmark in the logo */
+  .display {
+    font-weight: 800;
+    font-stretch: 118%;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding-inline: 1.6rem;
+    border-radius: 4px;
+    font-weight: 650;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #000;
+  }
+  .btn-gold:hover {
+    background: var(--gold-bright);
+  }
+
+  .btn-line {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+  }
+  .btn-line:hover {
+    border-color: #fff;
+  }
+
+  .btn-line-dark {
+    border: 1px solid #000;
+  }
+  .btn-line-dark:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .link {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .link:hover {
+    color: var(--gold-bright);
+  }
+
+  .pixel-item {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .pixel-item::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.5em;
+    background: var(--gold);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  background: var(--gold);
+  color: #000;
+  font-weight: 650;
+  translate: 0 -200%;
+}
+.skip-link:focus {
+  translate: 0 0;
+}
+
+.btn-sm {
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+}
+
+.btn-on-gold {
+  background: #000;
+  color: #fff;
+}
+.btn-on-gold:hover {
+  background: #2a2417;
+}
+
+.bg-gold :focus-visible {
+  outline-color: #000;
 }
 
 /* Client logos: staggered entrance, idle float, hover glow + shine sweep */

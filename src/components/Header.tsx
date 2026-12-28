@@ -3,112 +3,91 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { useLanguage } from "@/lib/LanguageContext";
+import { SUPPORT_URL } from "@/lib/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const { locale, setLocale, t } = useLanguage();
+  const { t } = useLanguage();
 
-  const navLinks = [
-    { href: "#servis", label: t.nav.servis },
-    { href: "#tentang", label: t.nav.tentang },
+  const links = [
+    { href: "#projek", label: t.nav.work },
+    { href: "#servis", label: t.nav.services },
+    { href: "#cara-kerja", label: t.nav.process },
+    { href: SUPPORT_URL, label: t.nav.portal },
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <Image src="/brand/logo.png" alt="Brojim Digital" width={140} height={70} priority className="h-10 w-auto" />
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur-md">
+      <div className="wrap flex items-center justify-between py-3">
+        <Link href="/" onClick={() => setOpen(false)}>
+          <Image src="/brand/logo.png" alt="Brojim Digital" width={140} height={90} preload className="h-11 w-auto" />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-300 sm:flex">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="transition-colors hover:text-gold-bright">
-              {link.label}
+        <nav className="hidden items-center gap-7 text-[15px] text-zinc-300 lg:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="py-3 transition-colors hover:text-gold-bright">
+              {l.label}
             </a>
           ))}
-          <LangToggle locale={locale} setLocale={setLocale} />
-          <a
-            href="https://support.brojimdigital.tech"
-            className="rounded-full bg-gradient-to-r from-silver to-gold px-5 py-2 text-sm font-semibold text-black transition-opacity hover:opacity-90"
-          >
-            {t.nav.portal}
-          </a>
+          <LangToggle />
+          <WhatsAppButton className="btn-sm" />
         </nav>
 
-        <div className="flex items-center gap-2 sm:hidden">
-          <LangToggle locale={locale} setLocale={setLocale} />
+        <div className="flex items-center gap-2 lg:hidden">
+          <LangToggle />
           <button
             type="button"
-            aria-label="Buka menu"
+            aria-label={t.nav.menu}
             aria-expanded={open}
+            aria-controls="menu"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-zinc-200"
+            className="flex h-11 w-11 items-center justify-center text-zinc-100"
           >
-            {open ? (
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            )}
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path strokeLinecap="round" d={open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"} />
+            </svg>
           </button>
         </div>
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-white/10 bg-black/95 px-6 py-4 sm:hidden">
-          {navLinks.map((link) => (
+        <nav id="menu" className="wrap flex flex-col border-t border-white/10 pb-6 pt-2 lg:hidden">
+          {links.map((l) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={l.href}
+              href={l.href}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-gold-bright"
+              className="border-b border-white/10 py-4 text-lg font-medium text-zinc-100"
             >
-              {link.label}
+              {l.label}
             </a>
           ))}
-          <a
-            href="https://support.brojimdigital.tech"
-            className="mt-2 rounded-lg bg-gradient-to-r from-silver to-gold px-3 py-2 text-center text-sm font-semibold text-black"
-          >
-            {t.nav.portal}
-          </a>
+          <WhatsAppButton className="mt-6" />
         </nav>
       )}
     </header>
   );
 }
 
-function LangToggle({
-  locale,
-  setLocale,
-}: {
-  locale: "ms" | "en";
-  setLocale: (l: "ms" | "en") => void;
-}) {
+function LangToggle() {
+  const { locale, setLocale } = useLanguage();
   return (
-    <div className="flex items-center rounded-full border border-white/15 p-0.5 text-xs font-semibold">
-      <button
-        type="button"
-        onClick={() => setLocale("ms")}
-        className={`rounded-full px-2.5 py-1 transition-colors ${
-          locale === "ms" ? "bg-gradient-to-r from-silver to-gold text-black" : "text-zinc-400 hover:text-white"
-        }`}
-      >
-        BM
-      </button>
-      <button
-        type="button"
-        onClick={() => setLocale("en")}
-        className={`rounded-full px-2.5 py-1 transition-colors ${
-          locale === "en" ? "bg-gradient-to-r from-silver to-gold text-black" : "text-zinc-400 hover:text-white"
-        }`}
-      >
-        EN
-      </button>
+    <div className="flex text-sm font-semibold">
+      {(["ms", "en"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          aria-label={l === "ms" ? "Bahasa Melayu" : "English"}
+          aria-pressed={locale === l}
+          onClick={() => setLocale(l)}
+          className={`min-h-11 px-2 transition-colors ${locale === l ? "text-gold-bright" : "text-zinc-400 hover:text-white"}`}
+        >
+          {l === "ms" ? "BM" : "EN"}
+        </button>
+      ))}
     </div>
   );
 }
