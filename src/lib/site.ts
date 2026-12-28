@@ -3,7 +3,7 @@ import type { Locale } from "./translations";
 export const SITE_URL = "https://brojimdigital.tech";
 export const SUPPORT_URL = "https://support.brojimdigital.tech";
 export const ASK_URL = "https://ask.brojimdigital.tech";
-export const EMAIL = "hello@brojimdigital.tech";
+export const EMAIL = "brojimdigital@gmail.com";
 export const WHATSAPP_DISPLAY = "018-357 7910";
 const WHATSAPP_NUMBER = "60183577910";
 
