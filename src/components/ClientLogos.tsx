@@ -28,11 +28,11 @@ export default function ClientLogos() {
   }, []);
 
   return (
-    <section ref={ref} className="mx-auto max-w-6xl py-10 sm:px-6 sm:py-12">
+    <section ref={ref} className="mx-auto max-w-7xl py-10 sm:px-12 sm:py-12">
       <h2
-        className={`client-heading px-6 text-center text-lg font-semibold tracking-tight sm:px-0 sm:text-2xl ${visible ? "is-visible" : ""}`}
+        className={`client-heading px-6 text-center text-lg font-medium text-zinc-300 sm:px-0 sm:text-xl ${visible ? "is-visible" : ""}`}
       >
-        <span className="text-gold-gradient">{CLIENTS_HEADING[locale]}</span>
+        {CLIENTS_HEADING[locale]}
       </h2>
 
       {/* Mobile: one auto-scrolling row, duplicated for a seamless loop */}

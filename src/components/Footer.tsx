@@ -2,26 +2,44 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
+import { EMAIL, SUPPORT_URL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
-    <footer className="border-t border-white/10 bg-black">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
-        <Image src="/brand/logo.png" alt="Brojim Digital" width={120} height={60} className="h-8 w-auto opacity-90" />
-        <div className="flex flex-col items-center gap-2 text-sm text-zinc-400 sm:flex-row sm:gap-6">
-          <a href="https://support.brojimdigital.tech" className="transition-colors hover:text-gold-bright">
-            {t.footer.support}
-          </a>
-          <a href="mailto:hello@brojimdigital.tech" className="transition-colors hover:text-gold-bright">
-            hello@brojimdigital.tech
-          </a>
+    <footer className="border-t border-white/10">
+      <div className="wrap grid gap-10 py-14 text-[15px] leading-7 text-zinc-400 md:grid-cols-3">
+        <div>
+          <Image src="/brand/logo.png" alt="Brojim Digital" width={140} height={90} className="h-14 w-auto" />
+          <p className="mt-4 max-w-xs">{t.footer.about}</p>
         </div>
-        <p className="text-xs text-zinc-500">
-          &copy; {new Date().getFullYear()} Brojim Digital. {t.footer.rights}
-        </p>
+        <div>
+          <h2 className="font-semibold text-white">{t.footer.contact}</h2>
+          <p className="mt-2">
+            <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="link">
+              WhatsApp {WHATSAPP_DISPLAY}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${EMAIL}`} className="link">
+              {EMAIL}
+            </a>
+          </p>
+        </div>
+        <div>
+          <h2 className="font-semibold text-white">{t.footer.clientHeading}</h2>
+          <p className="mt-2 max-w-xs">{t.footer.clientText}</p>
+          <p>
+            <a href={SUPPORT_URL} className="link">
+              {t.nav.portal}
+            </a>
+          </p>
+        </div>
       </div>
+      <p className="wrap pb-10 text-sm text-zinc-500">
+        &copy; {new Date().getFullYear()} Brojim Digital. {t.footer.rights}
+      </p>
     </footer>
   );
 }
