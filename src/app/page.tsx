@@ -28,7 +28,7 @@ export default function Home() {
             <div className="relative">
               <h1 className="display text-[clamp(2.3rem,5vw,4.5rem)]">{t.hero.title}</h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-300">{t.hero.subtitle}</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+              <div className="mt-9 grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:flex">
                 <WhatsAppButton />
                 <a href="#projek" className="btn btn-line">
                   {t.cta.work}
@@ -140,7 +140,7 @@ export default function Home() {
           <div className="wrap">
             <h2 className="display max-w-5xl text-[clamp(2rem,5vw,4.25rem)]">{t.closing.heading}</h2>
             <p className="mt-6 max-w-xl text-lg leading-8">{t.closing.description}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:flex">
               <WhatsAppButton className="btn-on-gold" />
               <a href={ASK_URL} className="btn btn-line-dark">
                 {t.cta.form}
