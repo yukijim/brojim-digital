@@ -5,7 +5,7 @@ type Item = { title: string; description: string };
 export type Translations = {
   nav: { work: string; services: string; process: string; portal: string; menu: string };
   cta: { whatsapp: string; work: string; form: string };
-  hero: { title: string; subtitle: string; note: string };
+  hero: { title: string; subtitle: string; price: string; note: string };
   work: { heading: string; intro: string; visit: string };
   assistant: {
     heading: string;
@@ -28,6 +28,7 @@ export const translations: Record<Locale, Translations> = {
       title: "Kerja berterabur, kami susun jadi sistem.",
       subtitle:
         "Tempahan dalam WhatsApp, stok dalam buku, komisen dalam Excel. Brojim Digital bina website dan sistem yang satukan semuanya, ikut cara bisnes anda berjalan.",
+      price: "Website dari RM899. Harga sistem ikut skop.",
       note: "Anda dapat sebut harga bertulis sebelum kerja bermula.",
     },
     work: {
@@ -87,6 +88,7 @@ export const translations: Record<Locale, Translations> = {
       title: "Scattered work, put into one system.",
       subtitle:
         "Bookings in WhatsApp, stock in a notebook, commissions in Excel. Brojim Digital builds websites and systems that bring it all together, around the way your business runs.",
+      price: "Websites from RM899. Systems are priced by scope.",
       note: "You get a written quote before any work starts.",
     },
     work: {

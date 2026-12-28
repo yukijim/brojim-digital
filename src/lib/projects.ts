@@ -3,7 +3,7 @@ import type { Locale } from "./translations";
 export type Project = {
   name: string;
   image: string;
-  /** Public site. Leave out for systems only the client's own people should open. */
+  /** Public site. Leave out to show the picture without a link. */
   url?: string;
   kind: Record<Locale, string>;
   summary: Record<Locale, string>;
@@ -42,7 +42,6 @@ export const projects: Project[] = [
   {
     name: "Cendol Mak Wan",
     image: "/work/cendol.webp",
-    url: "https://cendolmakwan.pages.dev",
     kind: { ms: "Website dan tempahan majlis", en: "Event booking website" },
     summary: {
       ms: "Gerai cendol sejak 2005 yang kini terima pertanyaan majlis secara online, lengkap dengan pakej ikut jumlah tetamu.",

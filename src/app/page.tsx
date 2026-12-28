@@ -30,7 +30,8 @@ export default function Home() {
                   {t.cta.work}
                 </a>
               </div>
-              <p className="mt-6 text-[15px] text-zinc-400">{t.hero.note}</p>
+              <p className="mt-7 text-lg font-semibold text-white">{t.hero.price}</p>
+              <p className="mt-1 text-[15px] text-zinc-400">{t.hero.note}</p>
             </div>
           </div>
         </section>
