@@ -23,11 +23,11 @@ export default function StickyWhatsApp() {
   return (
     <div
       inert={!shown}
-      className={`pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-4 z-40 flex justify-center transition-[opacity,translate] duration-200 lg:hidden ${
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 transition-[opacity,translate] duration-200 lg:hidden ${
         shown ? "" : "translate-y-4 opacity-0"
       }`}
     >
-      <WhatsAppButton className="pointer-events-auto shadow-[0_6px_24px_rgba(0,0,0,0.7)]" />
+      <WhatsAppButton className="shadow-[0_6px_24px_rgba(0,0,0,0.7)]" />
     </div>
   );
 }
